@@ -1,20 +1,29 @@
-while  True:
-    probig = float(input("Вкажіть пробіг KM: "))
-    if probig == 0:
-        break
-    palne = float(input("Вкажіть витрачене пальне L: "))
-    vitrata_na_sto = palne / probig * 100
-    if ZeroDivisionError:
-        print("На ноль не ділять")  
-    print(vitrata_na_sto)
-    if vitrata_na_sto < 7:
-        print("Економно")
-    elif vitrata_na_sto >=7 and vitrata_na_sto <=10:
-        print("Нормально")
-    else:
-        print("Багато")
+def calculate(km, liters) -> float:
+    """
+    Обчислює витрату пального на 100 км.
+    
+    Параметри:
+        km (float або int): Пробіг у кілометрах.
+        liters (float або int): Витрачене пальне в літрах.
+    
+    Повертає:
+        float: Витрата пального на 100 км.
+    
+    Викидає ValueError при некоректних даних.
+    """
+    try:
+        km = float(km)
+        liters = float(liters)
+    except (TypeError, ValueError):
+        raise ValueError("Пробіг та пальне повинні бути числами")
+    
+    if km <= 0:
+        raise ValueError("Пробіг має бути більше нуля")
+    if liters < 0:
+        raise ValueError("Витрачене пальне не може бути від'ємним")
 
-
+    consumption = liters / km * 100
+    return consumption
 
 
 
